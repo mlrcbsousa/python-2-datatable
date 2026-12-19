@@ -1,0 +1,5 @@
+# name | exercise | command (run as `python <command>` in the exercise folder) | what it shows
+load         | ex00 | tester.py             | a CSV loaded into a pandas DataFrame, and bad paths
+life         | ex01 | aff_life.py           | life expectancy in Belgium from 1800 to 2100
+population   | ex02 | aff_pop.py            | Belgium and France population, parsed from "11.4M"-style values
+projection   | ex03 | projection_life.py    | GDP against life expectancy for every country in 1900
