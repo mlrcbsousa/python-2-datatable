@@ -40,9 +40,19 @@ def cases():
         yield name, ex, command, about
 
 
+SET_OF_STRINGS = re.compile(r"^\{'[^']*'(?:, '[^']*')*\}$", re.M)
+
+
+def sort_set(match: re.Match) -> str:
+    """Sets print in hash order, which changes between Python builds."""
+    items = match.group(0)[1:-1].split(", ")
+    return "{" + ", ".join(sorted(items)) + "}"
+
+
 def normalise(text: str) -> str:
     for pattern, repl in NORMALISE:
         text = pattern.sub(repl, text)
+    text = SET_OF_STRINGS.sub(sort_set, text)
     # progress bars redraw with \r: keep the final state of each line
     text = "\n".join(line.split("\r")[-1] for line in text.split("\n"))
     return text
